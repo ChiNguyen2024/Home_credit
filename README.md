@@ -50,8 +50,7 @@ The dataset is not included in this repository due to size. Download it from Kag
 * Credit history added far more than feature tricks: ratio features gave no gain, while the three history tables raised the score by 0.0176; `previous_application` (+0.0079) and `installments_payments` (+0.0065) contributed the most, and the `bureau` gain (+0.0032) is within fold-to-fold noise
 * SHAP identified the external scores (`EXT_SOURCE_1`, `EXT_SOURCE_2`, `EXT_SOURCE_3`) as the dominant drivers, followed by `AMT_GOODS_PRICE`, `AMT_CREDIT` and `DAYS_EMPLOYED`; higher external scores lower predicted risk, while larger credit amounts raise it
 * Hyperparameter tuning added +0.0032, about one fold standard deviation, so the main improvement came from the data and not from the model settings
-* A Kaggle late submission, made with an earlier tuning run whose parameters differed slightly, scored 0.776 on the public and 0.77 on the private leaderboard; the private score is about 0.009 below the CV estimate because the Kaggle test split is not random and the features and hyperparameters were selected on the same folds
-* Next steps: aggregate the remaining tables, compare XGBoost and CatBoost with a blend, and serve the final model as an API (FastAPI and Docker)
+* A Kaggle late submission of the final model scored 0.7759 on the public and 0.7717 on the private leaderboard; the private score is about 0.007 below the CV estimate because the Kaggle test split is not random and the features and hyperparameters were selected on the same folds
 
 ![SHAP summary](shap_summary.png)
 
